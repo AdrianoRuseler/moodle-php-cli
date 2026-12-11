@@ -53,12 +53,13 @@ ADD root/usr /usr
 ADD root/etc /etc
 
 # Moodle helper scripts -> available as commands on the PATH:
-#   moodle-init-git, moodle-init-release, moodle-update
+#   moodle-init-git, moodle-init-release, moodle-update, moodle-logdb
 COPY scripts/init-plugins-git.sh     /usr/local/bin/moodle-init-git
 COPY scripts/init-plugins-release.sh /usr/local/bin/moodle-init-release
 COPY scripts/moodle-update.sh        /usr/local/bin/moodle-update
+COPY scripts/moodle-logdb.sh         /usr/local/bin/moodle-logdb
 # Strip Windows line endings (CRLF breaks "#!/bin/sh") and make executable
-RUN for f in moodle-init-git moodle-init-release moodle-update; do \
+RUN for f in moodle-init-git moodle-init-release moodle-update moodle-logdb; do \
         sed -i 's/\r$//' /usr/local/bin/$f && chmod 0755 /usr/local/bin/$f; \
     done
 
